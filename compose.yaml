@@ -1,0 +1,11 @@
+services:
+  mariadb:
+    image: mariadb:latest
+    container_name: loacal_mariadb
+    ports:
+      - "3306:3306"
+    environment:
+      - MARIADB_DATABASE=films
+      - MARIADB_USER=user
+      - MARIADB_PASSWORD=password
+      - MARIADB_ROOT_PASSWORD=rootpassword
