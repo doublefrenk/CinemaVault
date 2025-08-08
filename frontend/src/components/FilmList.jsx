@@ -1,15 +1,17 @@
 /* eslint-disable no-unused-vars */
-import { useState } from 'react';
+import { useContext, useState } from 'react';
 import ReactPaginate from 'react-paginate';
+import { FilmContext } from '../context/FilmContext';
 import Film from './Film';
 
-export default function FilmList({films, onDeleteFilm, onEditFilm}){
+export default function FilmList(){
+  const {filmState} = useContext(FilmContext);
   const [currentPage, setCurrentPage] = useState(0);
   const filmsPerPage = 5;
 
   const offset = currentPage * filmsPerPage;
-  const paginatedFilms = films.slice(offset, offset + filmsPerPage);
-  const totalPages = Math.ceil(films.length / filmsPerPage);
+  const paginatedFilms = filmState.films.slice(offset, offset + filmsPerPage);
+  const totalPages = Math.ceil(filmState.films.length / filmsPerPage);
 
   const handlePageChange = (e) => {
     setCurrentPage(e.selected);
@@ -41,7 +43,8 @@ export default function FilmList({films, onDeleteFilm, onEditFilm}){
           </thead>
           <tbody className="bg-white divide-y divide-gray-200">
           {paginatedFilms.map(film =>
-          <Film key={film.id} film={film} onDeleteFilm={onDeleteFilm} onEditFilm={onEditFilm} />
+          <Film key={film.id}
+                film={film}/>
            )}
         </tbody>
         </table>

@@ -8,6 +8,7 @@ import FilmForm from './components/FilmForm';
 import FilmList from './components/FilmList';
 import FilmListOmdb from './components/FilmListOmdb';
 import Loading from './components/Loading';
+import { FilmContext } from './context/FilmContext';
 import { FILM_ACTIONS, filmReducer, initialState } from './store/filmReducer';
 import { initialPanelState, PANEL_ACTIONS, panelReducer } from './store/panelReducer';
 
@@ -385,12 +386,13 @@ function App() {
           Aggiungi un Film
         </button>
       </div>
-      
-      {filmState.error && <div className="mt-12 ml-24"><Error message={filmState.error}/></div>}
+      <FilmContext.Provider value={{filmState, filmsOmdb, panelState, handleAddOmdbFilm, handleDeleteFilm, handleEditFilm}}>
+      {filmState.error && <div className="mt-12 ml-24"><Error/></div>}
       {filmState.loading && <div className='mt-12 ml-24'><Loading /></div>}
       {panelState.showFilm && <div className='mt-12 ml-24'><FilmList films={filmState.films} onDeleteFilm={handleDeleteFilm} onEditFilm={handleEditFilm} /></div>}
       {panelState.showFilmForm && <div className='mt-12 ml-24'><FilmForm /></div>}
       {panelState.setSearchTerm && <div className='mt-12 ml-24'><FilmListOmdb filmsOmdb={filmsOmdb} onAddOmbdFilm={handleAddOmdbFilm}/></div>}
+      </FilmContext.Provider>
     </>
     
   );

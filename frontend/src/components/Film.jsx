@@ -1,8 +1,11 @@
-import { useState } from 'react';
+import { useContext, useState } from 'react';
 import { FiEdit, FiTrash2 } from 'react-icons/fi';
+import { FilmContext } from '../context/FilmContext';
 import EditFilmModal from './EditFilmModal';
 
-export default function Film({film, onDeleteFilm, onEditFilm}) {
+export default function Film({film}) {
+  const {handleDeleteFilm, handleEditFilm} = useContext(FilmContext);
+
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
 
   return(
@@ -45,7 +48,7 @@ export default function Film({film, onDeleteFilm, onEditFilm}) {
         <button
           className="text-red-600 hover:text-red-900 transition-colors p-2 rounded hover:bg-red-50"
           title="Delete film"
-          onClick={() => onDeleteFilm(film.id)}
+          onClick={() => handleDeleteFilm(film.id)}
         >
           <FiTrash2 size={16}/>
         </button>
@@ -55,7 +58,7 @@ export default function Film({film, onDeleteFilm, onEditFilm}) {
         film={film}
         isOpen={isEditModalOpen}
         onClose={() => setIsEditModalOpen(false)}
-        onSave={onEditFilm}
+        onSave={handleEditFilm}
       />
     </td>
    </tr>
