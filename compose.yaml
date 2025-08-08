@@ -1,5 +1,24 @@
+version: "3.9"
 services:
-  mariadb:
+  backend:
+    image: doublefrenk/cinemavault-backend:latest
+    ports:
+      - "8080:8080"
+    environment:
+      - QUARKUS_DATASOURCE_JDBC_URL=jdbc:mariadb://db:3306/films
+      - QUARKUS_DATASOURCE_USERNAME=user
+      - QUARKUS_DATASOURCE_PASSWORD=password
+    depends_on:
+      - db
+
+  frontend:
+    image: doublefrenk/cinemavault-frontend:latest
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+  db:
     image: mariadb:latest
     container_name: loacal_mariadb
     ports:
@@ -9,3 +28,6 @@ services:
       - MARIADB_USER=user
       - MARIADB_PASSWORD=password
       - MARIADB_ROOT_PASSWORD=rootpassword
+
+volumes:
+  mariadb_data:
