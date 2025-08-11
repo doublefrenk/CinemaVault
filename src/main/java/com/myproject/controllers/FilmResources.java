@@ -18,6 +18,7 @@ import jakarta.ws.rs.GET;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.PUT;
 import jakarta.ws.rs.Path;
+import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
@@ -72,7 +73,7 @@ public class FilmResources {
         @APIResponse(responseCode = "200", description = "Films retrieved successfully"),
         @APIResponse(responseCode = "500", description = "Internal server error")
     })
-    public Response getFilmById(Long id){
+    public Response getFilmById(@PathParam("id") Long id){
         Film film = filmService.getFilmById(id);
         return Response.status(Response.Status.OK)
                 .entity(film)
@@ -87,7 +88,7 @@ public class FilmResources {
         @APIResponse(responseCode = "200", description = "Films retrieved successfully"),
         @APIResponse(responseCode = "500", description = "Internal server error")
     })
-    public Response deleteFilmById(Long id){
+    public Response deleteFilmById(@PathParam("id") Long id){
         filmService.deleteFilmById(id);
         return Response.status(Response.Status.OK)
                 .build();
@@ -104,7 +105,7 @@ public class FilmResources {
         @APIResponse(responseCode = "400", description = "Validation error"),
 
     })
-    public Response updateFilm(Long id, @Valid Film film) throws JsonProcessingException {
+    public Response updateFilm(@PathParam("id") Long id, @Valid Film film) throws JsonProcessingException {
 
         Film updatedFilm = filmService.updateById(id,film);
 

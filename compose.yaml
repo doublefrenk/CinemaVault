@@ -10,6 +10,8 @@ services:
       - QUARKUS_DATASOURCE_PASSWORD=password
     depends_on:
       - db
+    networks:
+      - app-network
 
   frontend:
     image: doublefrenk/cinemavault-frontend:latest
@@ -17,10 +19,12 @@ services:
       - "3000:80"
     depends_on:
       - backend
+    networks:
+      - app-network
 
   db:
     image: mariadb:latest
-    container_name: loacal_mariadb
+    container_name: local_mariadb
     ports:
       - "3306:3306"
     environment:
@@ -28,6 +32,14 @@ services:
       - MARIADB_USER=user
       - MARIADB_PASSWORD=password
       - MARIADB_ROOT_PASSWORD=rootpassword
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
 
 volumes:
   mariadb_data:

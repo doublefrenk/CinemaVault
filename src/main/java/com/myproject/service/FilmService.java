@@ -118,6 +118,7 @@ public class FilmService {
             filmEntity.setTitle(film.getTitle());
             filmEntity.setPlot(film.getPlot());
             filmEntity.setReleaseDate(film.getReleaseDate());
+            filmEntity.setGenre(film.getGenre());
             filmEntity.setDirector(film.getDirector());
 
             filmRepository.persist(filmEntity);
